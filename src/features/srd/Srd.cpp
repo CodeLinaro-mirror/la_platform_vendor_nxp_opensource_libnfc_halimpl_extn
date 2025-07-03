@@ -58,7 +58,10 @@ void Srd::Initilize() {
   long bufflen = 260;
   srd_config = (uint8_t *)malloc(bufflen * sizeof(uint8_t));
   long retlen = 0;
-  memset(srd_config, 0x00, bufflen);
+
+  if (srd_config != NULL) {
+    memset(srd_config, 0x00, bufflen);
+  }
   isfound = GetNxpByteArrayValue(NAME_NXP_SRD_TIMEOUT, (char *)srd_config,
                                  bufflen, &retlen);
   if ((isfound)) {
